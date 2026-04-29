@@ -8,7 +8,7 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Hero } from '@/components/ui/animated-hero';
 import { TypewriterEffectSmooth } from '@/components/ui/typewriter-effect';
 import { Feature108 } from '@/components/ui/feature108';
-import { Layout, Pointer, Zap, UserCheck, Clock, Target, Handshake } from 'lucide-react';
+import { Layout, Pointer, Zap, UserCheck, Clock, Target, Handshake, ShoppingCart, Truck, Factory } from 'lucide-react';
 
 // Types
 interface ScrollAnimationProps {
@@ -229,16 +229,17 @@ export default function HomePage() {
     <>
       <Navbar />
       <main>
-        <Hero 
-          accentWord="Chartered Accounting,"
-          titles={["Simplified", "Modern", "Professional", "Trusted", "Efficient"]}
-          tagline="Explore our services"
-          description="Professional GST, tax, and compliance services designed to support business growth and financial clarity."
-          primaryButtonText="Book a Free Consultation"
-          secondaryButtonText="Chat on WhatsApp"
-           imageSrc="/business-person-calculating-gst-tax-600nw-2750859497.webp"
-          imageAlt="Professional CA Services"
-        />
+<Hero
+      accentWord="Tax & Compliance for"
+      titles={["E-commerce", "Distribution", "Manufacturing", "Startups", "SMBs"]}
+      tagline="Explore our services"
+      description="We help product-driven businesses stay fully compliant — GST, income tax, audits, and advisory — so you can focus on growth."
+      primaryButtonText="Book a Free Consultation"
+      secondaryButtonText="Chat on WhatsApp"
+      secondaryButtonHref="https://wa.me/917999999999"
+      imageSrc="/business-person-calculating-gst-tax-600nw-2750859497.webp"
+      imageAlt="Professional CA Services"
+    />
          <div className="flex flex-col items-center justify-center py-16 sm:py-20 lg:py-28 bg-white">
            <p className="text-neutral-600 text-base mb-4">Our expertise includes</p>
           <TypewriterEffectSmooth 
@@ -257,8 +258,9 @@ export default function HomePage() {
           description="We provide a wide range of professional services to ensure your business remains compliant and profitable."
           tabs={featureTabs}
         />
-        <ServicesSection />
-        <WhyChooseUsSection />
+<ServicesSection />
+    <WhoWeServeSection />
+    <WhyChooseUsSection />
         <ProcessSection />
         <AboutSection />
         <TrustStatsSection />
@@ -334,6 +336,7 @@ function ServicesSection() {
     {
       title: 'GST Filing & Compliance',
       description: 'End-to-end GST support including registration, filing, and advisory.',
+      pricing: 'Starting from ₹5,000/month',
       icon: (
         <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -344,6 +347,7 @@ function ServicesSection() {
     {
       title: 'Income Tax Filing',
       description: 'Accurate and timely tax filing for individuals and businesses.',
+      pricing: 'Starting from ₹8,000/year',
       icon: (
         <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -354,6 +358,7 @@ function ServicesSection() {
     {
       title: 'Audit & Assurance',
       description: 'Ensuring compliance and financial transparency.',
+      pricing: 'Starting from ₹25,000',
       icon: (
         <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -364,6 +369,7 @@ function ServicesSection() {
     {
       title: 'Business Advisory',
       description: 'Strategic financial insights for better decision-making.',
+      pricing: 'Starting from ₹15,000/month',
       icon: (
         <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -395,16 +401,82 @@ function ServicesSection() {
                   >
                     {service.icon}
                   </motion.div>
-                  <h3 className="text-lg sm:text-xl font-semibold mb-3">{service.title}</h3>
-                  <p className="text-white/90 text-sm sm:text-base leading-relaxed">{service.description}</p>
+<h3 className="text-lg sm:text-xl font-semibold mb-3">{service.title}</h3>
+              <p className="text-white/90 text-sm sm:text-base leading-relaxed">{service.description}</p>
+              <p className="text-white/70 text-sm mt-2">{service.pricing}</p>
+            </div>
+            <div className="p-4 bg-gray-50 flex justify-end">
+              <Link href="#contact" className="text-sm text-[#C5A059] font-medium group-hover:translate-x-1 transition-transform inline-flex items-center">
+                Get in touch
+                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+              </Card3D>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </div>
+    </section>
+  );
+}
+
+// Who We Serve Section
+function WhoWeServeSection() {
+  const clients = [
+    {
+      title: 'E-commerce Businesses',
+      description: 'GST on marketplace sales, TCS compliance, reconciliation across platforms like Amazon, Flipkart, and Meesho.',
+      icon: <ShoppingCart className="w-8 h-8" />,
+      gradient: 'from-blue-500 to-blue-600',
+    },
+    {
+      title: 'Distributors & Wholesalers',
+      description: 'Multi-state GST, stock transfer compliance, e-way bill management, and working capital advisory.',
+      icon: <Truck className="w-8 h-8" />,
+      gradient: 'from-indigo-500 to-indigo-600',
+    },
+    {
+      title: 'Manufacturers & SMEs',
+      description: 'Input tax credit optimization, audit readiness, and end-to-end compliance for production businesses.',
+      icon: <Factory className="w-8 h-8" />,
+      gradient: 'from-purple-500 to-purple-600',
+    },
+  ];
+
+  return (
+    <section className="py-16 sm:py-20 lg:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FadeInUp className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Who We Serve</h2>
+          <p className="text-lg text-gray-600">
+            Specialized compliance and advisory services for product businesses across India
+          </p>
+        </FadeInUp>
+
+        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {clients.map((client, index) => (
+            <StaggerItem key={index}>
+              <Card3D className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden group cursor-pointer">
+                <div className={`bg-gradient-to-br ${client.gradient} p-6 sm:p-8 text-white`}>
+                  <motion.div
+                    whileHover={{ rotate: 360, scale: 1.1 }}
+                    transition={{ duration: 0.6 }}
+                    className="mb-4"
+                  >
+                    {client.icon}
+                  </motion.div>
+                  <h3 className="text-lg sm:text-xl font-semibold mb-3">{client.title}</h3>
+                  <p className="text-white/90 text-sm sm:text-base leading-relaxed">{client.description}</p>
                 </div>
                 <div className="p-4 bg-gray-50 flex justify-end">
-                 <span className="text-sm text-[#C5A059] font-medium group-hover:translate-x-1 transition-transform inline-flex items-center">
-                   Learn more
-                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                   </svg>
-                 </span>
+                  <Link href="#contact" className="text-sm text-[#C5A059] font-medium group-hover:translate-x-1 transition-transform inline-flex items-center">
+                    Get in touch
+                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </Link>
                 </div>
               </Card3D>
             </StaggerItem>
@@ -535,14 +607,14 @@ function AboutSection() {
     <section id="about" className="py-16 sm:py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <FadeInLeft>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">About Our Practice</h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-6">
-              This is a portfolio demonstration of a modern Chartered Accountant website designed to improve client trust, clarity, and lead generation. The layout focuses on simplicity, professionalism, and conversion-driven design.
-            </p>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8">
-              We believe in making financial compliance accessible and straightforward for businesses of all sizes, allowing you to focus on what matters most—growing your business.
-            </p>
+<FadeInLeft>
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">About Our Practice</h2>
+          <p className="text-gray-600 text-lg leading-relaxed mb-6">
+            We are a specialized accounting practice focused on product businesses — e-commerce brands, distributors, and manufacturers. Our founder brings a background in operations and data analytics, which means we don&apos;t just file your returns — we help you understand your numbers and make better business decisions.
+          </p>
+          <p className="text-gray-600 text-lg leading-relaxed mb-8">
+            We believe compliance should be a competitive advantage, not a burden.
+          </p>
             <Link
               href="#contact"
               className="inline-flex items-center text-[#2563EB] font-semibold hover:text-[#1E3A8A] transition-colors group"
@@ -585,12 +657,12 @@ function AboutSection() {
   );
 }
 
-// Trust Stats with Counter Animation
+// Trust Stats Section
 function TrustStatsSection() {
   const stats = [
-    { value: 10, suffix: '+', label: 'Years Experience' },
-    { value: 500, suffix: '+', label: 'Clients Served' },
-    { value: 100, suffix: '%', label: 'Compliance Focus' },
+    { value: "50+", label: "GST Returns Filed" },
+    { value: "₹10Cr+", label: "Tax Filings Managed" },
+    { value: "100%", label: "On-Time Compliance" },
   ];
 
   return (
@@ -616,7 +688,7 @@ function TrustStatsSection() {
                 whileHover={{ scale: 1.1 }}
                 className="text-4xl sm:text-5xl font-bold mb-2"
               >
-                <CounterAnimation value={stat.value} suffix={stat.suffix} />
+                {stat.value}
               </motion.div>
               <div className="text-blue-200 text-lg">{stat.label}</div>
             </FadeInUp>
@@ -627,52 +699,25 @@ function TrustStatsSection() {
   );
 }
 
-// Counter Animation Component
-function CounterAnimation({ value, suffix }: { value: number; suffix: string }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (isInView) {
-      const duration = 2000;
-      const steps = 60;
-      const increment = value / steps;
-      let current = 0;
-      
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= value) {
-          setCount(value);
-          clearInterval(timer);
-        } else {
-          setCount(Math.floor(current));
-        }
-      }, duration / steps);
-
-      return () => clearInterval(timer);
-    }
-  }, [isInView, value]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-}
-
 // Testimonials with 3D effect
 function TestimonialsSection() {
   const testimonials = [
     {
-      quote: "Professional and highly responsive service.",
-      author: "Business Owner, Mumbai",
+      quote: "Switched to this firm last year — they cleaned up 3 years of pending GST returns and saved us ₹1.8L in penalties.",
+      author: "Arjun Mehta",
+      title: "E-commerce Founder, Pune",
       rating: 5,
     },
     {
-      quote: "Made compliance simple and stress-free.",
-      author: "Startup Founder, Bangalore",
+      quote: "Finally a CA who understands our inventory-heavy business. Our books are clean and filings are never late.",
+      author: "Priya Nair",
+      title: "Distribution Business Owner, Hyderabad",
       rating: 5,
     },
     {
-      quote: "Exceptional guidance and timely support.",
-      author: "Enterprise Client, Delhi",
+      quote: "They handle everything — GST, TDS, audit — and actually explain what's happening. Highly recommended.",
+      author: "Rohit Sharma",
+      title: "Manufacturing SME, Mumbai",
       rating: 5,
     },
   ];
@@ -713,8 +758,9 @@ function TestimonialsSection() {
                 >
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" />
                 </motion.svg>
-                <p className="text-gray-900 text-lg mb-4 leading-relaxed">&ldquo;{testimonial.quote}&rdquo;</p>
-                <p className="text-gray-600 font-medium">{testimonial.author}</p>
+<p className="text-gray-900 text-lg mb-4 leading-relaxed">&ldquo;{testimonial.quote}&rdquo;</p>
+            <p className="text-gray-600 font-medium">{testimonial.author}</p>
+            <p className="text-gray-500 text-sm">{testimonial.title}</p>
               </Card3D>
             </StaggerItem>
           ))}
@@ -726,6 +772,31 @@ function TestimonialsSection() {
 
 // Contact Section with form animation
 function ContactSection() {
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    
+    // Log form data (in production, this would be sent to a backend)
+    console.log('Form submitted:', {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      phone: formData.get('phone'),
+      message: formData.get('message'),
+    });
+
+    // Show success message and reset form
+    setFormSubmitted(true);
+    form.reset();
+
+    // Hide success message after 5 seconds
+    setTimeout(() => {
+      setFormSubmitted(false);
+    }, 5000);
+  };
+
   return (
     <section id="contact" className="py-16 sm:py-20 lg:py-28 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -739,70 +810,86 @@ function ContactSection() {
 
           <FadeInUp delay={0.2}>
             <Card3D className="bg-white rounded-2xl shadow-sm border border-gray-100">
-              <form className="p-6 sm:p-10">
-                <div className="grid sm:grid-cols-2 gap-6 mb-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                      Full Name
+              {formSubmitted ? (
+                <div className="p-6 sm:p-10 text-center">
+                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-semibold text-gray-900 mb-2">Thank you!</h3>
+                  <p className="text-gray-600">We&apos;ll get back to you within 24 hours.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="p-6 sm:p-10">
+                  <div className="grid sm:grid-cols-2 gap-6 mb-6">
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                        Full Name
+                      </label>
+                      <motion.input
+                        whileFocus={{ scale: 1.02 }}
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] focus:border-transparent outline-none transition-all"
+                        placeholder="John Doe"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                        Email Address
+                      </label>
+                      <motion.input
+                        whileFocus={{ scale: 1.02 }}
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] focus:border-transparent outline-none transition-all"
+                        placeholder="john@company.com"
+                      />
+                    </div>
+                  </div>
+                  <div className="mb-6">
+                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                      Phone Number
                     </label>
                     <motion.input
                       whileFocus={{ scale: 1.02 }}
-                      type="text"
-                      id="name"
-                      name="name"
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      required
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] focus:border-transparent outline-none transition-all"
-                      placeholder="John Doe"
+                      placeholder="+91 98765 43210"
                     />
                   </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                      Email Address
+                  <div className="mb-6">
+                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                      Message
                     </label>
-                    <motion.input
+                    <motion.textarea
                       whileFocus={{ scale: 1.02 }}
-                      type="email"
-                      id="email"
-                      name="email"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] focus:border-transparent outline-none transition-all"
-                      placeholder="john@company.com"
+                      id="message"
+                      name="message"
+                      rows={4}
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] focus:border-transparent outline-none transition-all resize-none"
+                      placeholder="Tell us about your requirements..."
                     />
                   </div>
-                </div>
-                <div className="mb-6">
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone Number
-                  </label>
-                  <motion.input
-                    whileFocus={{ scale: 1.02 }}
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] focus:border-transparent outline-none transition-all"
-                    placeholder="+91 98765 43210"
-                  />
-                </div>
-                <div className="mb-6">
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                    Message
-                  </label>
-                  <motion.textarea
-                    whileFocus={{ scale: 1.02 }}
-                    id="message"
-                    name="message"
-                    rows={4}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#2563EB] focus:border-transparent outline-none transition-all resize-none"
-                    placeholder="Tell us about your requirements..."
-                  />
-                </div>
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="submit"
-                  className="w-full bg-gradient-to-r from-[#2563EB] to-[#1E3A8A] text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all shadow-md hover:shadow-lg"
-                >
-                  Send Message
-                </motion.button>
-              </form>
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-[#2563EB] to-[#1E3A8A] text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all shadow-md hover:shadow-lg"
+                  >
+                    Send Message
+                  </motion.button>
+                </form>
+              )}
             </Card3D>
           </FadeInUp>
         </div>
@@ -818,9 +905,10 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div className="lg:col-span-2">
-            <h3 className="text-white text-2xl font-bold mb-4">CA Firm</h3>
+            <h3 className="text-white text-2xl font-bold mb-2">CA Firm</h3>
+            <p className="text-gray-400 text-sm mb-4">ICAI Registered | Membership No. [XXXXXX]</p>
             <p className="text-gray-400 mb-4 max-w-md">
-              Professional chartered accounting services for modern businesses. Portfolio demonstration website.
+              Specialized tax and compliance services for e-commerce, distribution, and manufacturing businesses.
             </p>
           </div>
           <div>
@@ -857,12 +945,12 @@ function WhatsAppButton() {
       transition={{ delay: 1, type: 'spring', stiffness: 260, damping: 20 }}
       className="fixed bottom-6 right-6 z-50"
     >
-      <Link
-        href="https://wa.me/910000000000"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative block"
-      >
+<Link
+      href="https://wa.me/917999999999"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative block"
+    >
         <motion.div
           className="absolute inset-0 bg-green-500 rounded-full"
           animate={{

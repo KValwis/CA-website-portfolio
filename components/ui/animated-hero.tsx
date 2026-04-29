@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MoveRight, PhoneCall } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 interface HeroProps {
@@ -10,29 +11,22 @@ interface HeroProps {
   description?: string;
   primaryButtonText?: string;
   secondaryButtonText?: string;
-  accentWord?: string;
-}
-
-interface HeroProps {
-  titles?: string[];
-  tagline?: string;
-  description?: string;
-  primaryButtonText?: string;
-  secondaryButtonText?: string;
+  secondaryButtonHref?: string;
   accentWord?: string;
   imageSrc?: string;
   imageAlt?: string;
 }
 
 function Hero({
-  titles = ["amazing", "new", "wonderful", "beautiful", "smart"],
-  tagline = "Read our launch article",
-  description = "Managing a small business today is already tough. Avoid further complications by ditching outdated, tedious trade methods. Our goal is to streamline SMB trade, making it easier and faster than ever.",
-  primaryButtonText = "Sign up here",
-  secondaryButtonText = "Jump on a call",
-  accentWord = "This is something",
+  titles = ["Simplified", "Modern", "Professional", "Trusted", "Efficient"],
+  tagline = "Explore our services",
+  description = "We help product-driven businesses stay fully compliant — GST, income tax, audits, and advisory — so you can focus on growth.",
+  primaryButtonText = "Book a Free Consultation",
+  secondaryButtonText = "Chat on WhatsApp",
+  secondaryButtonHref = "https://wa.me/917999999999",
+  accentWord = "Tax & Compliance for",
   imageSrc,
-  imageAlt = "Hero Image",
+  imageAlt = "Professional CA Services",
 }: HeroProps) {
   const [titleNumber, setTitleNumber] = useState(0);
 
@@ -90,13 +84,17 @@ function Hero({
                 {description}
               </p>
             </div>
-            <div className="flex flex-row gap-3">
-               <Button size="lg" className="gap-4" variant="outline">
-                 {secondaryButtonText} <PhoneCall className="w-4 h-4" />
-               </Button>
-               <Button size="lg" className="gap-4 bg-[#334155] hover:bg-[#1E293B] text-white" variant="default">
-                 {primaryButtonText} <MoveRight className="w-4 h-4" />
-               </Button>
+<div className="flex flex-row gap-3">
+              <Link href={secondaryButtonHref} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="gap-4" variant="outline">
+                  {secondaryButtonText} <PhoneCall className="w-4 h-4" />
+                </Button>
+              </Link>
+              <Link href="#contact">
+                <Button size="lg" className="gap-4 bg-[#334155] hover:bg-[#1E293B] text-white" variant="default">
+                  {primaryButtonText} <MoveRight className="w-4 h-4" />
+                </Button>
+              </Link>
             </div>
           </div>
           {imageSrc && (
